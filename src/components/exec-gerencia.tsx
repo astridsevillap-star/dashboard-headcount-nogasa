@@ -173,7 +173,7 @@ export function ExecGerencia({
             className="text-[11px] font-bold uppercase tracking-[0.12em]"
             style={{ color: PLOMO }}
           >
-            Cierre {cierreLabel}
+            HC {cierreLabel}
           </div>
           <div
             className="tnum mt-1 text-[34px] font-extrabold leading-none"
@@ -182,7 +182,7 @@ export function ExecGerencia({
             {num(pptoTotal)}
           </div>
           <div className="mt-2 text-[12px]" style={{ color: PLOMO }}>
-            Presupuesto de posiciones
+            Presupuesto vigente
           </div>
         </div>
         <div
@@ -207,13 +207,13 @@ export function ExecGerencia({
             style={{ background: AZUL }}
           >
             <div className="text-[11px] font-bold uppercase tracking-[0.12em] opacity-90">
-              Presupuesto {proximoLabel}
+              HC {proximoLabel}
             </div>
             <div className="tnum mt-1 text-[34px] font-extrabold leading-none">
               {num(p2Total)}
             </div>
             <div className="mt-2 text-[12px] opacity-95">
-              {signed(p2Total - hcTotal)} posiciones nuevas vs {mes}
+              {signed(p2Total - hcTotal)} nuevas posiciones vs {mes}
             </div>
           </div>
         )}
@@ -225,10 +225,10 @@ export function ExecGerencia({
           <thead>
             <tr
               className="text-left text-[11px] font-bold uppercase tracking-[0.1em]"
-              style={{ background: AZUL_OSCURO, color: "white" }}
+              style={{ background: "#F1F4F8", color: PLOMO }}
             >
               <th className="rounded-tl-[10px] px-4 py-3">Gerencia</th>
-              <th className="px-3 py-3 text-right">{cierreLabel}</th>
+              <th className="px-3 py-3 text-right">HC {cierreLabel}</th>
               {meses &&
                 anteriores.map((p) => (
                   <th
@@ -247,16 +247,16 @@ export function ExecGerencia({
                 >
                   {mes} {anio}
                   <span aria-hidden>{meses ? "◂" : "▸"}</span>
-                  <span className="ml-1 rounded bg-white/15 px-1.5 py-0.5 text-[10px] font-semibold normal-case tracking-normal">
+                  <span className="ml-1 rounded bg-brand-50 px-1.5 py-0.5 text-[10px] font-semibold normal-case tracking-normal text-brand-600">
                     {meses ? "ocultar meses" : "ver meses"}
                   </span>
                 </button>
               </th>
               {proximoLabel && (
                 <>
-                  <th className="px-3 py-3 text-right">Nuevas</th>
+                  <th className="px-3 py-3 text-right">Nuevas posiciones</th>
                   <th className="rounded-tr-[10px] px-4 py-3 text-right">
-                    {proximoLabel}
+                    HC {proximoLabel}
                   </th>
                 </>
               )}
