@@ -53,6 +53,7 @@ import {
 } from "@/components/charts";
 import { GapLegend, GapMeters } from "@/components/gapmeter";
 import { MatrixTable, type CellFilter } from "@/components/matrix";
+import { ExecGerencia } from "@/components/exec-gerencia";
 import { MultiSelect } from "@/components/multi-select";
 import { DetailDrawer, type DrawerFilter } from "@/components/drawer";
 import { AuthGuard } from "@/components/auth-guard";
@@ -852,41 +853,49 @@ function DashboardContent() {
       )}
 
       {/* HC por gerencia */}
-      <section className="rounded-[12px] border border-line bg-surface">
-        <header className="flex flex-wrap items-center justify-between gap-3 border-b border-line px-5 py-3.5">
+      <section className="overflow-hidden rounded-[16px] border border-line bg-surface shadow-sm">
+        <header
+          className="flex flex-wrap items-center justify-between gap-3 px-5 py-4 text-white"
+          style={{ background: "#253746" }}
+        >
           <div>
-            <h2 className="text-[14px] font-semibold text-ink-900">
-              Dotación por gerencia, área y cargo
+            <h2 className="text-[17px] font-extrabold tracking-tight">
+              Dotación por gerencia
             </h2>
-            <p className="text-[12px] text-ink-500">
-              Octubre contra presupuesto. Clic en el año 2026 para ver todos los
-              meses. Clic en una celda para ver a las personas.
+            <p className="text-[12px] opacity-80">
+              Cierre {budgetYear !== null ? budgetYear - 1 : ""}, último mes
+              cargado y presupuesto {budget2Label ?? ""}. Abre cada gerencia
+              para ver sus áreas y cargos.
             </p>
           </div>
           <div className="flex flex-wrap items-center gap-2">
-            <Button size="sm" onClick={() => setExpandGer((s) => s + 1)}>
+            <button
+              type="button"
+              onClick={() => setExpandGer((s) => s + 1)}
+              className="inline-flex items-center gap-1.5 rounded-lg bg-white/15 px-3 py-1.5 text-[12px] font-semibold hover:bg-white/25"
+            >
               <ArrowsOutSimple size={14} /> Expandir
-            </Button>
-            <Button size="sm" onClick={() => setExpandGer((s) => s - 1)}>
+            </button>
+            <button
+              type="button"
+              onClick={() => setExpandGer((s) => s - 1)}
+              className="inline-flex items-center gap-1.5 rounded-lg bg-white/15 px-3 py-1.5 text-[12px] font-semibold hover:bg-white/25"
+            >
               <ArrowsInSimple size={14} /> Colapsar
-            </Button>
+            </button>
           </div>
         </header>
         {periods.length > 0 ? (
-          <MatrixTable
+          <ExecGerencia
             nodes={gerencias}
             totalNode={totalNode}
             periods={periods}
-            collapsibleYear
             labels={labels}
             budgetAvailable={budgetAvailable}
-            budget2Label={budget2Label}
-            budgetLabel={
-              budgetYear !== null ? String(budgetYear - 1) : undefined
-            }
+            cierreLabel={budgetYear !== null ? String(budgetYear - 1) : "Ppto."}
+            proximoLabel={budget2Label}
             onCellClick={(f) => setCell(toDrawer(f))}
             expandSignal={expandGer}
-            firstColumnLabel="Gerencia / Área / Cargo"
           />
         ) : (
           <p className="px-5 py-10 text-center text-sm text-ink-500">
