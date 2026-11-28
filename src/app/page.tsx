@@ -115,10 +115,10 @@ function DashboardContent() {
     if (ys.includes(cy)) setVentana(String(cy));
     else if (ys.length) setVentana(String(Math.max(...ys)));
     // foto de inicio: Nogasa, Nogasa en búsqueda y Vistony (sin Intergroup)
-    const base = Array.from(new Set(agg.map((r) => r.empresa))).filter((e) => {
-      const u = e.toLocaleUpperCase("es");
-      return u.includes("NOGASA") || u.includes("VISTONY");
-    });
+    const permitidas = ["NOGASA SAC", "NOGASA SAC - EN BUSQUEDA", "VISTONY SAC"];
+    const base = Array.from(new Set(agg.map((r) => r.empresa))).filter((e) =>
+      permitidas.includes(e.trim().toLocaleUpperCase("es")),
+    );
     if (base.length) setEmpresa(base);
     setInitialized(true);
   }, [agg, initialized]);
