@@ -107,17 +107,19 @@ function DashboardContent() {
 
   useEffect(load, [load]);
 
-  // filtros por defecto: año actual y empresa NOGASA (una sola vez, al cargar)
+  // filtros por defecto: año actual y las tres empresas base (una sola vez, al cargar)
   useEffect(() => {
     if (!agg || initialized) return;
     const ys = Array.from(new Set(agg.map((r) => parsePeriod(r.period).y)));
     const cy = new Date().getFullYear();
     if (ys.includes(cy)) setVentana(String(cy));
     else if (ys.length) setVentana(String(Math.max(...ys)));
-    const nogasa = Array.from(new Set(agg.map((r) => r.empresa))).find((e) =>
-      e.toLocaleUpperCase("es").includes("NOGASA"),
-    );
-    if (nogasa) setEmpresa([nogasa]);
+    // foto de inicio: Nogasa, Nogasa en búsqueda y Vistony (sin Intergroup)
+    const base = Array.from(new Set(agg.map((r) => r.empresa))).filter((e) => {
+      const u = e.toLocaleUpperCase("es");
+      return u.includes("NOGASA") || u.includes("VISTONY");
+    });
+    if (base.length) setEmpresa(base);
     setInitialized(true);
   }, [agg, initialized]);
 
