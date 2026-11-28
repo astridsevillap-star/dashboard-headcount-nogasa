@@ -74,6 +74,7 @@ export function ExecGerencia({
   budgetAvailable,
   cierreLabel,
   proximoLabel,
+  detalle = true,
   onCellClick,
   expandSignal,
 }: {
@@ -86,6 +87,8 @@ export function ExecGerencia({
   cierreLabel: string;
   /** Etiqueta del presupuesto del año siguiente (ej. "2027"), si hay */
   proximoLabel?: string;
+  /** Si es false (vista pública) no se ofrece el detalle de personas */
+  detalle?: boolean;
   onCellClick: (f: CellFilter) => void;
   expandSignal: number;
 }) {
@@ -324,7 +327,9 @@ export function ExecGerencia({
                         <button
                           onClick={() => abrir(node, p)}
                           className="rounded px-1 hover:bg-brand-50"
-                          title="Ver detalle de personas"
+                          title={
+                            detalle ? "Ver detalle de personas" : undefined
+                          }
                         >
                           {node.hc[p] !== undefined ? num(node.hc[p]) : "–"}
                         </button>
@@ -334,7 +339,7 @@ export function ExecGerencia({
                     <button
                       onClick={() => abrir(node, ultimo)}
                       className="flex w-full items-center gap-3 rounded-lg px-1 py-1 text-left hover:bg-brand-25"
-                      title="Ver detalle de personas"
+                      title={detalle ? "Ver detalle de personas" : undefined}
                     >
                       <span
                         className="tnum w-[44px] text-right text-[16px] font-extrabold"
@@ -444,7 +449,7 @@ export function ExecGerencia({
           <b style={{ color: "#B45309" }}>+n</b> sobre el presupuesto ·{" "}
           <b style={{ color: "#047857" }}>=</b> completo
         </span>
-        <span>Clic en una cifra para ver a las personas.</span>
+        {detalle && <span>Clic en una cifra para ver a las personas.</span>}
       </div>
     </div>
   );

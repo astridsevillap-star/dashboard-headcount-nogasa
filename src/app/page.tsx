@@ -56,7 +56,7 @@ import { MatrixTable, type CellFilter } from "@/components/matrix";
 import { ExecGerencia } from "@/components/exec-gerencia";
 import { MultiSelect } from "@/components/multi-select";
 import { DetailDrawer, type DrawerFilter } from "@/components/drawer";
-import { AuthGuard } from "@/components/auth-guard";
+import { supabase } from "@/lib/supabase";
 
 type Modo = "activos" | "todos";
 
@@ -75,7 +75,21 @@ function DashboardContent() {
   const [empresa, setEmpresa] = useState<string[]>([]);
   const [modo, setModo] = useState<Modo>("activos");
 
-  const [cell, setCell] = useState<DrawerFilter | null>(null);
+  const [cell, setCellRaw] = useState<DrawerFilter | null>(null);
+  // Vista pública: sin sesión se ven solo totales; el detalle de personas exige iniciar sesión
+  const [conSesion, setConSesion] = useState(false);
+  useEffect(() => {
+    let activo = true;
+    supabase.auth.getUser().then(({ data }) => {
+      if (activo) setConSesion(Boolean(data.user));
+    });
+    return () => {
+      activo = false;
+    };
+  }, []);
+  const setCell = (v: DrawerFilter | null) => {
+    if (v === null || conSesion) setCellRaw(v);
+  };
   const [q, setQ] = useState("");
   const [expandSignal, setExpandSignal] = useState(0);
   const [expandGer, setExpandGer] = useState(0);
@@ -628,7 +642,7 @@ function DashboardContent() {
             {movActual ? num(movActual.bajas) : "–"}
           </p>
           <p className="mt-2 text-[12px] text-ink-500">
-            {movActual && movActual.bajas > 0 && lastPeriod ? (
+            {conSesion && movActual && movActual.bajas > 0 && lastPeriod ? (
               <button
                 onClick={() =>
                   setCell({ period: lastPeriod, label: "Total general" })
@@ -919,6 +933,7 @@ function DashboardContent() {
             budgetAvailable={budgetAvailable}
             cierreLabel={budgetYear !== null ? String(budgetYear - 1) : "Ppto."}
             proximoLabel={budget2Label}
+            detalle={conSesion}
             onCellClick={(f) => setCell(toDrawer(f))}
             expandSignal={expandGer}
           />
@@ -939,11 +954,7 @@ function DashboardContent() {
 }
 
 export default function DashboardPage() {
-  return (
-    <AuthGuard>
-      <DashboardContent />
-    </AuthGuard>
-  );
+  return <DashboardContent />;
 }
 
 type GapItem = {
