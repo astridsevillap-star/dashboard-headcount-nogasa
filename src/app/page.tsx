@@ -474,7 +474,14 @@ function DashboardContent() {
       {/* encabezado + fila única de filtros */}
       <div className="flex flex-col gap-3 lg:flex-row lg:items-end lg:justify-between">
         <div>
-          <h1 className="text-[22px] font-semibold tracking-tight text-ink-900">
+          <h1
+            className="flex items-center gap-3 text-[26px] font-extrabold tracking-tight"
+            style={{ color: "#253746" }}
+          >
+            <span
+              className="inline-block h-7 w-1.5 rounded-full"
+              style={{ background: "#D6001C" }}
+            />
             Panel de dotación
           </h1>
           <p className="mt-0.5 text-sm text-ink-500">
@@ -519,32 +526,27 @@ function DashboardContent() {
       </div>
 
       {/* banda de KPIs */}
-      <section className="grid grid-cols-2 gap-px overflow-hidden rounded-[12px] border border-line bg-line lg:grid-cols-[1.4fr_1fr_1fr_1fr_1fr]">
-        <div className="col-span-2 bg-surface px-5 py-4 lg:col-span-1">
-          <p className="text-[12px] font-medium text-ink-500">
+      <section className="grid grid-cols-2 gap-3 lg:grid-cols-[1.5fr_1fr_1fr_1fr_1fr]">
+        <div
+          className="col-span-2 rounded-[16px] px-5 py-4 text-white shadow-sm lg:col-span-1"
+          style={{ background: "#D6001C" }}
+        >
+          <p className="text-[11px] font-bold uppercase tracking-[0.12em] opacity-90">
             Dotación {modo === "activos" ? "activa" : "total"}
           </p>
-          <p className="mt-1 text-[40px] font-semibold leading-none tracking-tight text-ink-900">
+          <p className="mt-1 text-[40px] font-extrabold leading-none tracking-tight">
             {num(hcActual)}
           </p>
           <div className="mt-2 flex flex-wrap items-center gap-2 text-[12px]">
             {deltaPpto !== null && (
-              <span
-                className={`rounded-full px-2 py-0.5 font-medium ${
-                  deltaPpto < 0
-                    ? "bg-danger-50 text-danger-700"
-                    : deltaPpto > 0
-                      ? "bg-warn-50 text-warn-600"
-                      : "bg-ok-50 text-ok-600"
-                }`}
-              >
+              <span className="rounded-full bg-white/20 px-2 py-0.5 font-semibold">
                 {deltaPpto === 0
                   ? "= presupuesto"
                   : `${signed(deltaPpto)} vs presupuesto`}
               </span>
             )}
             {hcPrev !== null && (
-              <span className="text-ink-500">
+              <span className="opacity-90">
                 {signed(hcActual - hcPrev)} vs{" "}
                 {prevPeriod ? labels[prevPeriod] : ""}
               </span>
@@ -552,9 +554,14 @@ function DashboardContent() {
           </div>
         </div>
 
-        <div className="bg-surface px-5 py-4">
-          <p className="text-[12px] font-medium text-ink-500">Presupuesto</p>
-          <p className="mt-1 text-[26px] font-semibold leading-none tracking-tight text-ink-900">
+        <div className="rounded-[16px] border border-line bg-surface px-5 py-4 shadow-sm">
+          <p className="text-[11px] font-bold uppercase tracking-[0.12em] text-ink-400">
+            Presupuesto
+          </p>
+          <p
+            className="mt-1 text-[30px] font-extrabold leading-none tracking-tight"
+            style={{ color: "#253746" }}
+          >
             {budgetAvailable ? num(budgetTotal) : "–"}
           </p>
           <p className="mt-2 text-[12px] text-ink-500">
@@ -575,13 +582,18 @@ function DashboardContent() {
           </p>
         </div>
 
-        <div className="bg-surface px-5 py-4">
-          <p className="text-[12px] font-medium text-ink-500">Cobertura</p>
-          <p className="mt-1 text-[26px] font-semibold leading-none tracking-tight text-ink-900">
+        <div className="rounded-[16px] border border-line bg-surface px-5 py-4 shadow-sm">
+          <p className="text-[11px] font-bold uppercase tracking-[0.12em] text-ink-400">
+            Cobertura
+          </p>
+          <p
+            className="mt-1 text-[30px] font-extrabold leading-none tracking-tight"
+            style={{ color: "#0957C3" }}
+          >
             {cobertura !== null ? pct(cobertura) : "–"}
           </p>
           {cobertura !== null && (
-            <div className="mt-2.5 h-1 w-full overflow-hidden rounded-full bg-brand-100">
+            <div className="mt-3 h-2 w-full overflow-hidden rounded-full bg-brand-100">
               <div
                 className="h-full rounded-full bg-brand-600"
                 style={{ width: `${Math.min(cobertura, 100)}%` }}
@@ -590,9 +602,14 @@ function DashboardContent() {
           )}
         </div>
 
-        <div className="bg-surface px-5 py-4">
-          <p className="text-[12px] font-medium text-ink-500">Altas del mes</p>
-          <p className="mt-1 text-[26px] font-semibold leading-none tracking-tight text-ink-900">
+        <div className="rounded-[16px] border border-line bg-surface px-5 py-4 shadow-sm">
+          <p className="text-[11px] font-bold uppercase tracking-[0.12em] text-ink-400">
+            Altas del mes
+          </p>
+          <p
+            className="mt-1 text-[30px] font-extrabold leading-none tracking-tight"
+            style={{ color: "#253746" }}
+          >
             {movActual ? num(movActual.altas) : "–"}
           </p>
           <p className="mt-2 text-[12px] text-ink-500">
@@ -600,9 +617,14 @@ function DashboardContent() {
           </p>
         </div>
 
-        <div className="bg-surface px-5 py-4">
-          <p className="text-[12px] font-medium text-ink-500">Bajas del mes</p>
-          <p className="mt-1 text-[26px] font-semibold leading-none tracking-tight text-ink-900">
+        <div className="rounded-[16px] border border-line bg-surface px-5 py-4 shadow-sm">
+          <p className="text-[11px] font-bold uppercase tracking-[0.12em] text-ink-400">
+            Bajas del mes
+          </p>
+          <p
+            className="mt-1 text-[30px] font-extrabold leading-none tracking-tight"
+            style={{ color: "#253746" }}
+          >
             {movActual ? num(movActual.bajas) : "–"}
           </p>
           <p className="mt-2 text-[12px] text-ink-500">
@@ -627,11 +649,14 @@ function DashboardContent() {
       {/* fila de gráficos */}
       <div className="grid grid-cols-12 gap-4">
         <section
-          className={`col-span-12 rounded-[12px] border border-line bg-surface ${MOSTRAR_PANELES_EXTRA ? "lg:col-span-8" : ""}`}
+          className={`col-span-12 overflow-hidden rounded-[16px] border border-line bg-surface shadow-sm ${MOSTRAR_PANELES_EXTRA ? "lg:col-span-8" : ""}`}
         >
-          <header className="flex flex-wrap items-center justify-between gap-2 px-5 pb-1 pt-4">
+          <header className="flex flex-wrap items-center justify-between gap-2 border-b border-line px-5 py-4">
             <div>
-              <h2 className="text-[14px] font-semibold text-ink-900">
+              <h2
+                className="text-[17px] font-extrabold tracking-tight"
+                style={{ color: "#253746" }}
+              >
                 Evolución mensual
               </h2>
               <p className="text-[12px] text-ink-500">
@@ -654,7 +679,7 @@ function DashboardContent() {
               ]}
             />
           </header>
-          <div className="px-2 pb-3">
+          <div className="px-2 pb-3 pt-3">
             {evolutionData.length > 0 ? (
               <EvolutionChart data={evolutionData} />
             ) : (
@@ -854,15 +879,15 @@ function DashboardContent() {
 
       {/* HC por gerencia */}
       <section className="overflow-hidden rounded-[16px] border border-line bg-surface shadow-sm">
-        <header
-          className="flex flex-wrap items-center justify-between gap-3 px-5 py-4 text-white"
-          style={{ background: "#253746" }}
-        >
+        <header className="flex flex-wrap items-center justify-between gap-3 border-b border-line px-5 py-4">
           <div>
-            <h2 className="text-[17px] font-extrabold tracking-tight">
+            <h2
+              className="text-[17px] font-extrabold tracking-tight"
+              style={{ color: "#253746" }}
+            >
               Dotación por gerencia
             </h2>
-            <p className="text-[12px] opacity-80">
+            <p className="text-[12px] text-ink-500">
               Cierre {budgetYear !== null ? budgetYear - 1 : ""}, último mes
               cargado y presupuesto {budget2Label ?? ""}. Abre cada gerencia
               para ver sus áreas y cargos.
@@ -872,14 +897,14 @@ function DashboardContent() {
             <button
               type="button"
               onClick={() => setExpandGer((s) => s + 1)}
-              className="inline-flex items-center gap-1.5 rounded-lg bg-white/15 px-3 py-1.5 text-[12px] font-semibold hover:bg-white/25"
+              className="inline-flex items-center gap-1.5 rounded-lg border border-line bg-white px-3 py-1.5 text-[12px] font-semibold text-ink-700 hover:bg-brand-25"
             >
               <ArrowsOutSimple size={14} /> Expandir
             </button>
             <button
               type="button"
               onClick={() => setExpandGer((s) => s - 1)}
-              className="inline-flex items-center gap-1.5 rounded-lg bg-white/15 px-3 py-1.5 text-[12px] font-semibold hover:bg-white/25"
+              className="inline-flex items-center gap-1.5 rounded-lg border border-line bg-white px-3 py-1.5 text-[12px] font-semibold text-ink-700 hover:bg-brand-25"
             >
               <ArrowsInSimple size={14} /> Colapsar
             </button>
