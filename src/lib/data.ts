@@ -52,7 +52,19 @@ async function sumarCeseUltimoDia(rows: AggRow[]): Promise<AggRow[]> {
   return out;
 }
 
+/** Sin sesión se usan las funciones públicas de resumen (solo totales, sin personas) */
+async function esVistaPublica(): Promise<boolean> {
+  const { data } = await supabase.auth.getSession();
+  return !data.session;
+}
+
 export async function fetchAggregate(): Promise<AggRow[]> {
+  if (await esVistaPublica()) {
+    // la función pública ya incluye a quienes cesan el último día en octubre
+    const { data, error } = await supabase.rpc("hc_pub_aggregate_json");
+    if (error) throw new Error(error.message);
+    return (data ?? []) as AggRow[];
+  }
   const { data, error } = await supabase.rpc("hc_aggregate_json");
   if (error) throw new Error(error.message);
   return sumarCeseUltimoDia((data ?? []) as AggRow[]);
@@ -61,7 +73,10 @@ export async function fetchAggregate(): Promise<AggRow[]> {
 export async function fetchMovimientos(
   empresa: string | null
 ): Promise<Movimiento[]> {
-  const { data, error } = await supabase.rpc("hc_movimientos_json", {
+  const fn = (await esVistaPublica())
+    ? "hc_pub_movimientos_json"
+    : "hc_movimientos_json";
+  const { data, error } = await supabase.rpc(fn, {
     p_empresa: empresa,
   });
   if (error) throw new Error(error.message);
@@ -69,7 +84,8 @@ export async function fetchMovimientos(
 }
 
 export async function fetchMonths(): Promise<MonthSummary[]> {
-  const { data, error } = await supabase.rpc("hc_months");
+  const fn = (await esVistaPublica()) ? "hc_pub_months" : "hc_months";
+  const { data, error } = await supabase.rpc(fn);
   if (error) throw new Error(error.message);
   return (data ?? []) as MonthSummary[];
 }
